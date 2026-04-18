@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: dealhunter-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERPAPI_KEY
+        sync: false        # You fill this in on Render dashboard
+      - key: FRONTEND_URL
+        sync: false        # Your Vercel URL e.g. https://dealhunter.vercel.app
+      - key: CACHE_TTL
+        value: "3600"
